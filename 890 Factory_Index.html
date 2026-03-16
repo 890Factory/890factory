@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>890 Factory — Your Lifestyle & Resort Wear Development Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --linen: #F5EFE6;
+    --sand: #E8DDD0;
+    --clay: #C9A98A;
+    --sage: #8A9E8C;
+    --warm-white: #FAF7F3;
+    --charcoal: #2C2825;
+    --mid: #6B6460;
+    --indigo: #3D4F7C;
+    --teal: #4A8B8C;
+    --black: #1A1816;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--warm-white);
+    color: var(--charcoal);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    background: var(--black);
+    color: var(--linen);
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(245,239,230,0.06);
+  }
+  .hero-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-brand::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--clay);
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5.5vw, 56px);
+    font-weight: 300;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em { font-style: italic; color: var(--clay); }
+  .hero-sub {
+    font-size: 14px;
+    line-height: 1.95;
+    color: rgba(245,239,230,0.6);
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+  .hero-sub strong {
+    color: rgba(245,239,230,0.85);
+    font-weight: 400;
+  }
+  .hero-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .hero-tag {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border: 1px solid rgba(245,239,230,0.15);
+    color: rgba(245,239,230,0.4);
+  }
+  .hero-tag.hl { border-color: var(--clay); color: var(--clay); }
+
+  .section {
+    padding: 56px 48px;
+    border-bottom: 1px solid var(--sand);
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sand);
+    max-width: 40px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 3.5vw, 40px);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .section-body {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--mid);
+    max-width: 520px;
+  }
+
+  .ways-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+    margin-top: 36px;
+  }
+  .way-card {
+    padding: 32px 24px;
+    transition: transform 0.3s;
+  }
+  .way-card:hover { transform: translateY(-3px); }
+  .way-card.wholesale { background: var(--sage); color: var(--warm-white); }
+  .way-card.odm { background: var(--black); color: var(--linen); }
+  .way-card.oem { background: var(--indigo); color: #E8EDF8; }
+  .way-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .way-heading {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .way-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .way-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.7;
+  }
+  .way-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .way-list li {
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.55;
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 3px;
+  }
+  .way-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    opacity: 0.4;
+  }
+
+  .spectrum-section { background: var(--linen); }
+  .spectrum-bar {
+    margin-top: 36px;
+  }
+  .spectrum-track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+  }
+  .spectrum-step {
+    padding: 24px 16px;
+    background: var(--warm-white);
+    text-align: center;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .spectrum-step:hover { background: var(--sand); }
+  .spectrum-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--clay);
+    opacity: 0.35;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .spectrum-name {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.4;
+  }
+  .spectrum-arrow-bar {
+    margin-top: 12px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clay) 0%, var(--charcoal) 100%);
+    border-radius: 2px;
+  }
+  .spectrum-arrow-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .spectrum-arrow-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .spectrum-explain {
+    margin-top: 20px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--mid);
+    max-width: 520px;
+    font-style: italic;
+  }
+
+  .caps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 36px;
+  }
+  .cap-card {
+    padding: 24px 20px;
+    background: var(--linen);
+    transition: background 0.3s;
+  }
+  .cap-card:hover { background: var(--sand); }
+  .cap-icon {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 10px;
+  }
+  .cap-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.3;
+    color: var(--charcoal);
+  }
+
+  .principles-section { background: var(--charcoal); }
+  .principles-section .section-title { color: var(--linen); }
+  .principles-section .section-label::after { background: rgba(245,239,230,0.12); }
+  .principles-list {
+    margin-top: 28px;
+    display: grid;
+    gap: 1px;
+  }
+  .principle {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0;
+    background: rgba(245,239,230,0.03);
+  }
+  .principle-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--clay);
+    background: rgba(245,239,230,0.02);
+  }
+  .principle-content {
+    padding: 16px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .principle-title {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--linen);
+  }
+  .principle-desc {
+    font-size: 13px;
+    color: rgba(245,239,230,0.4);
+  }
+
+  .cta-section {
+    background: var(--black);
+    padding: 64px 48px;
+    text-align: center;
+  }
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 300;
+    color: var(--linen);
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+  .cta-title em { font-style: italic; color: var(--clay); }
+  .cta-sub {
+    font-size: 14px;
+    color: rgba(245,239,230,0.5);
+    line-height: 1.8;
+    max-width: 420px;
+    margin: 0 auto 36px;
+  }
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .cta-btn {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border: 1px solid var(--clay);
+    color: var(--clay);
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .cta-btn:hover {
+    background: var(--clay);
+    color: var(--black);
+  }
+  .cta-btn.primary {
+    background: var(--clay);
+    color: var(--black);
+  }
+  .cta-btn.primary:hover {
+    background: var(--linen);
+    border-color: var(--linen);
+  }
+
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(245,239,230,0.06);
+    color: rgba(245,239,230,0.25);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  footer span { color: var(--clay); }
+
+  @media (max-width: 640px) {
+    .hero, .section, .cta-section { padding: 40px 24px; }
+    .ways-grid { grid-template-columns: 1fr; }
+    .spectrum-track { grid-template-columns: repeat(3, 1fr); }
+    .caps-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeUp 0.5s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-brand">890 Factory</div>
+  <h1>Your lifestyle &<br>resort wear<br><em>development</em><br><em>partner.</em></h1>
+  <p class="hero-sub">890 Factory is an <strong>integrated garment manufacturing and development house</strong> in Thailand specializing in woven lifestyle and resort wear for men and women. We go beyond being just a manufacturer — we offer a comprehensive suite of services including integrated merchandising, full-cycle development, and production. Over the years, we've worked with clients ranging from fashion startups to established global brands, serving as <strong>an extension of their team</strong>, not just their factory.</p>
+  <div class="hero-tags">
+    <span class="hero-tag hl">Integrated manufacturing & development house</span>
+    <span class="hero-tag hl">Lifestyle & resort wear</span>
+    <span class="hero-tag hl">Woven fabrics</span>
+    <span class="hero-tag">Men & women</span>
+    <span class="hero-tag">ODM · OEM · Wholesale</span>
+    <span class="hero-tag">Thailand</span>
+  </div>
+</div>
+
+<!-- THREE WAYS -->
+<div class="section">
+  <div class="section-label">How we work with you</div>
+  <h2 class="section-title">Three ways in.<br>Choose what fits.</h2>
+  <p class="section-body">Whether you want ready-made product, need to customize proven styles, or require full custom development — we meet you where you are.</p>
+
+  <div class="ways-grid">
+    <div class="way-card wholesale">
+      <div class="way-label">Path one</div>
+      <div class="way-heading">Wholesale</div>
+      <div class="way-title">Buy direct from our collection</div>
+      <div class="way-desc">Visit our offline wholesale store and pick from our in-house lifestyle and resort wear collection. Ready-made pieces, available now.</div>
+      <ul class="way-list">
+        <li>10–15 new styles per season</li>
+        <li>Tested against real market feedback</li>
+        <li>Immediate availability</li>
+        <li>The fastest way to start</li>
+      </ul>
+    </div>
+    <div class="way-card odm">
+      <div class="way-label">Path two</div>
+      <div class="way-heading">ODM</div>
+      <div class="way-title">Customize from what works</div>
+      <div class="way-desc">Browse our library of 100+ proven patterns. Choose a silhouette, pick from our curated fabric library, then customize prints, colors, and details to match your brand DNA. You can enter at any point in our service — from full customization to tweaking a single detail.</div>
+      <ul class="way-list">
+        <li>100+ proven patterns</li>
+        <li>Curated fabric library</li>
+        <li>Customize from any point</li>
+        <li>Fastest path to your own product</li>
+      </ul>
+    </div>
+    <div class="way-card oem">
+      <div class="way-label">Path three</div>
+      <div class="way-heading">OEM</div>
+      <div class="way-title">Your vision, built from scratch</div>
+      <div class="way-desc">Send us your mood board, sketches, reference images, or an existing sample. We develop from scratch — pattern making, fitting, fabric sourcing, sampling, all the way to finished production.</div>
+      <ul class="way-list">
+        <li>Full-service custom development</li>
+        <li>Send references or physical samples</li>
+        <li>Your design, our execution</li>
+        <li>From concept to delivery</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SPECTRUM -->
+<div class="section spectrum-section">
+  <div class="section-label">Our full cycle</div>
+  <h2 class="section-title">Enter at any point.<br>We handle the rest.</h2>
+  <p class="section-body">You don't have to use every service. Some clients bring their own patterns and need us from fabric sourcing onward. Others start with just an idea. Jump in wherever makes sense — we'll take it from there.</p>
+
+  <div class="spectrum-bar">
+    <div class="spectrum-track">
+      <div class="spectrum-step">
+        <div class="spectrum-num">1</div>
+        <div class="spectrum-name">Pattern<br>making</div>
+      </div>
+      <div class="spectrum-step">
+        <div class="spectrum-num">2</div>
+        <div class="spectrum-name">Fabric<br>sourcing</div>
+      </div>
+      <div class="spectrum-step">
+        <div class="spectrum-num">3</div>
+        <div class="spectrum-name">Print & color<br>development</div>
+      </div>
+      <div class="spectrum-step">
+        <div class="spectrum-num">4</div>
+        <div class="spectrum-name">Sampling &<br>fitting</div>
+      </div>
+      <div class="spectrum-step">
+        <div class="spectrum-num">5</div>
+        <div class="spectrum-name">Production &<br>quality control</div>
+      </div>
+      <div class="spectrum-step">
+        <div class="spectrum-num">6</div>
+        <div class="spectrum-name">Branding &<br>finishing</div>
+      </div>
+    </div>
+    <div class="spectrum-arrow-bar"></div>
+    <div class="spectrum-arrow-labels">
+      <span class="spectrum-arrow-label">← Start here for full custom</span>
+      <span class="spectrum-arrow-label">Already have patterns? Jump in here →</span>
+    </div>
+    <p class="spectrum-explain">Labels, hangtags, buttons, zippers, hardware, custom packing — all sourced and managed in-house. Every step under one roof, one point of contact.</p>
+  </div>
+</div>
+
+<!-- CAPABILITIES -->
+<div class="section">
+  <div class="section-label">What's under our roof</div>
+  <h2 class="section-title">Full-cycle<br>capabilities.</h2>
+
+  <div class="caps-grid">
+    <div class="cap-card">
+      <div class="cap-icon">01</div>
+      <div class="cap-name">In-house pattern making & fitting</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">02</div>
+      <div class="cap-name">Fabric sourcing — wovens, natural & innovative fabrics</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">03</div>
+      <div class="cap-name">Print & color development</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">04</div>
+      <div class="cap-name">Hardware sourcing — zippers, buttons, stoppers</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">05</div>
+      <div class="cap-name">Branding & finishing — labels, hangtags, custom packing</div>
+    </div>
+    <div class="cap-card">
+      <div class="cap-icon">06</div>
+      <div class="cap-name">Production & quality control</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRINCIPLES -->
+<div class="section principles-section">
+  <div class="section-label">What we believe</div>
+  <h2 class="section-title">Our principles.</h2>
+
+  <div class="principles-list">
+    <div class="principle">
+      <div class="principle-num">1</div>
+      <div class="principle-content">
+        <span class="principle-title">We believe great manufacturing starts with great communication.</span>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">2</div>
+      <div class="principle-content">
+        <span class="principle-title">We don't cut corners.</span>
+        <span class="principle-desc">Quality is how we earn trust.</span>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">3</div>
+      <div class="principle-content">
+        <span class="principle-title">Your assortment gaps are our opportunity.</span>
+        <span class="principle-desc">We develop the variety you need but don't have capacity to create.</span>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">4</div>
+      <div class="principle-content">
+        <span class="principle-title">Start small, grow together.</span>
+        <span class="principle-desc">Begin with a trial order. Let the product build the partnership.</span>
+      </div>
+    </div>
+    <div class="principle">
+      <div class="principle-num">5</div>
+      <div class="principle-content">
+        <span class="principle-title">Depth over breadth.</span>
+        <span class="principle-desc">Lifestyle & resort wear in woven fabrics. One category, done exceptionally.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-title">We'd love to hear<br>about <em>your brand.</em></div>
+  <p class="cta-sub">Whether you have a full collection in mind or just a spark of an idea — we're here to talk. No pressure, no minimum commitment to start a conversation.</p>
+  <div class="cta-actions">
+    <a class="cta-btn primary" href="mailto:info@890factory.com?subject=Lookbook%20Request&body=Hi%20890%20Factory%2C%0A%0AI'd%20love%20to%20see%20your%20lookbook.%0A%0AThanks">Get our lookbook</a>
+    <a class="cta-btn" href="mailto:info@890factory.com?subject=Hello%20from%20Instagram&body=Hi%20890%20Factory%2C%0A%0AI%20found%20you%20on%20Instagram%20and%20I'd%20like%20to%20learn%20more%20about%20working%20together.%0A%0AThanks">Say hello</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>890 Factory</span>
+  <span>Your lifestyle & resort wear development partner · Thailand</span>
+</footer>
+
+</body>
+</html>
